@@ -1,0 +1,58 @@
+#+TITLE: Coordinate Systems in Open Orbit
+
+This document describes the coordinate systems used in Open Orbit. There are two
+major aspects to this, the first being the coordinate system of the rendering
+system, which is dictated by OpenGL, the second is the coordinate system in the
+physics simulation system. 
+
+* Rendering Coordinate System
+
+  Open Orbit uses a right handed coordinate system, where the z-axis points up.
+  Pointing up with the z-axis is common in simulators, but it differs from
+  default OpenGL usage, where the z-axis points out from the screen.
+  
+  The transformation is accomplished using the following matrix instead of the
+  normal identity matrix as the camera matrix initialization:
+  
+  \begin{equation}
+  I=\left( \begin{array}{cccc}
+  0 & 1 & 0 & 0\\
+  0 & 0 & 1 & 0\\
+  1 & 0 & 0 & 0\\
+  0 & 0 & 0 & 1\\
+  \end{array} \right)
+  \end{equation}
+
+  This matrix rotates the old x to the old z, (x now points from the screen and
+  towards the viewer), the old y is rotated toward the old x (y, pointing to
+  right), and the old z towards the old y (i.e. pointing up).
+  
+  This is maybe better illustrated with the following equation:
+
+  \begin{equation}
+  \left( \begin{array}{c}
+  \text{right}\\
+  \text{up}\\
+  \text{front}\\
+  \text{homo}\\
+  \end{array} \right)=
+  \left( \begin{array}{c}
+  y\\
+  z\\
+  x\\
+  w\\
+  \end{array} \right)=
+  \left( \begin{array}{cccc}
+  0 & 1 & 0 & 0\\
+  0 & 0 & 1 & 0\\
+  1 & 0 & 0 & 0\\
+  0 & 0 & 0 & 1\\
+  \end{array} \right)
+  \left( \begin{array}{c}
+  x\\
+  y\\
+  z\\
+  w\\
+  \end{array} \right)
+  \end{equation}
+

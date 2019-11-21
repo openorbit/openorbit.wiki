@@ -1,7 +1,7 @@
 = Coordinate Systems in Open Orbit
 Open Orbit Team
-:stem:
 
+== Overview
 This document describes the coordinate systems used in Open Orbit. There are two
 major aspects to this, the first being the coordinate system of the rendering
 system, which is dictated by OpenGL, the second is the coordinate system in the

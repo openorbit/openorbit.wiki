@@ -1,6 +1,0 @@
-#+TITLE: Open Orbit Wiki
-* Welcome to the openorbit wiki!
-  The Open Orbit wiki contains some documentation on non obvious parts of the
-  simulator.
-
-  - [[./Coordinate-System.org][Coordinate System]]

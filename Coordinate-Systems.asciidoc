@@ -32,12 +32,12 @@ This is maybe better illustrated with the following equation:
 
 [stem]
 ++++
-((right), (up), (front), (hom)) =
+(("right"), ("up"), ("front"), ("hom")) =
 ((y), (z), (x), (w)) =
 [
-  [0 , 1 , 0 , 0]
-  [0 , 0 , 1 , 0]
-  [1 , 0 , 0 , 0]
+  [0 , 1 , 0 , 0],
+  [0 , 0 , 1 , 0],
+  [1 , 0 , 0 , 0],
   [0 , 0 , 0 , 1]
 ]
 ((x), (y),  (z), (w))
